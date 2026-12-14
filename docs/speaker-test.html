@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Speaker test: check your sound — Call-ready check</title>
+  <meta name="description" content="Test your computer or phone speakers online with a clear tone and two-note chime. No downloads, no pop-ups, runs right in your browser." />
+  <link rel="canonical" href="https://welles-carbert.github.io/call-ready-check/speaker-test.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Call-ready check" />
+  <meta property="og:title" content="Speaker test: check your sound — Call-ready check" />
+  <meta property="og:description" content="Test your computer or phone speakers online with a clear tone and two-note chime. No downloads, no pop-ups, runs right in your browser." />
+  <meta property="og:url" content="https://welles-carbert.github.io/call-ready-check/speaker-test.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Speaker test — Call-ready check",
+        "url": "https://welles-carbert.github.io/call-ready-check/speaker-test.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "description": "Free online speaker and sound test with a smooth 440 Hz tone, two-note chime, volume slider, and optional output picker.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did nothing play until I tapped a button?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browsers block websites from playing sound automatically on page load. Tapping Play test tone or Play chime starts audio cleanly only when you ask for it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can I not see an output speaker picker on my browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only some desktop browsers (such as Chrome and Edge) support choosing an audio output inside a web page. On Safari, Firefox, and mobile browsers, switch your speaker output in your operating system sound settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My sound works on YouTube, why do I hear nothing here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check if this browser tab is muted (right-click the tab to check), make sure the Test volume slider above is turned up, and confirm your speakers are not switched to another device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the speaker sound crackling or buzzing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lower the volume slightly to see if the speakers are overdriving, push a 3.5 mm cable all the way into the jack, or try plugging USB speakers into a different port."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this page need microphone or camera permission?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Playing test sound through your speakers does not ask for microphone or camera access and sends nothing over the internet."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to speaker test</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">Call-ready check</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Full check</a>
+        <a href="mic-test.html">Mic</a>
+        <a href="webcam-test.html">Webcam</a>
+        <a href="speaker-test.html" aria-current="page">Speakers</a>
+        <a href="headphone-test.html">Headphones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1>Speaker test: check your sound</h1>
+
+      <section class="tool-panel" aria-label="Speaker test tool">
+        <div class="btn-row">
+          <button id="spk-tone" type="button" class="btn btn-primary btn-large">Play test tone</button>
+          <button id="spk-chime" type="button" class="btn btn-large">Play chime</button>
+        </div>
+
+        <div class="control-group">
+          <label for="spk-volume">Test volume</label>
+          <div class="range-row">
+            <input id="spk-volume" class="range-input" type="range" min="10" max="100" value="60" />
+            <span id="spk-volume-value" class="mono">60%</span>
+          </div>
+        </div>
+
+        <div id="spk-sink-group" class="control-group" hidden>
+          <label for="spk-device">Output speaker</label>
+          <select id="spk-device" class="select-input"></select>
+          <p class="control-hint">Switch outputs here if you have more than one speaker or monitor connected.</p>
+        </div>
+
+        <div id="spk-status" class="status-display" data-state="idle" role="status" aria-live="polite">
+          Ready to test your speakers
+          <span class="status-sub">Tap Play test tone or Play chime to check sound output.</span>
+        </div>
+
+        <div class="confirm-block">
+          <p class="confirm-question">Did you hear it?</p>
+          <div class="btn-row">
+            <button id="spk-yes" type="button" class="btn">Yes, I heard it</button>
+            <button id="spk-no" type="button" class="btn">No, heard nothing</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="privacy-line">Runs on your device. Nothing is recorded, uploaded or saved.</p>
+
+      <!-- AD SPOT 1 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <p class="subhead-line">Use this online sound test whenever you want to test my speakers or check why audio is silent before a video call.</p>
+
+      <section class="explainer-section">
+        <h2>How this speaker test works</h2>
+        <p>Tap Play test tone to hear a steady 440 Hz tone for about 1.5 seconds with a smooth fade in and fade out so your speakers do not pop or click. Tap Play chime for a gentle two-note chime that mimics the short alert sounds used in call apps. Both sounds are generated directly inside your browser with Web Audio — no audio files are downloaded.</p>
+        <p>Where your browser supports output switching, an Output speaker picker appears automatically so you can test built-in speakers, an external monitor, or a plugged-in headset one by one.</p>
+
+        <h2>What a good result looks like</h2>
+        <p>You should hear a clean, smooth tone at a comfortable listening volume without buzzing, crackling, or one side cutting out. If you want to verify left and right stereo channels on headphones or desktop speakers, use the <a href="headphone-test.html">left right headphone test</a> next.</p>
+      </section>
+
+      <section class="explainer-section" id="fix-it">
+        <h2>How to fix speaker and sound problems</h2>
+        <div class="fix-list">
+          <div class="fix-block" id="fix-no-sound">
+            <h3>You heard nothing at all</h3>
+            <p>Most "no sound" problems come down to one of four quick settings:</p>
+            <ul>
+              <li><strong>Muted tab or browser:</strong> Right-click this browser tab and make sure it is not muted. On a phone, check the physical silent switch or media volume buttons.</li>
+              <li><strong>Wrong output selected:</strong> Computers often send audio to an HDMI monitor with no speakers or a Bluetooth earbud sitting in another room. Switch your output in Windows (<a href="https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40fb-671a-2535c5cd56c5" target="_blank" rel="noopener">Windows sound help</a>) or macOS (<a href="https://support.apple.com/guide/mac-help/change-the-sound-output-settings-mchlp2256/mac" target="_blank" rel="noopener">macOS sound help</a>).</li>
+              <li><strong>Hardware volume dial or mute key:</strong> Check the speaker volume key on your keyboard, the knob on external speakers, or an inline mute button on a headset cable.</li>
+              <li><strong>Another app holding audio:</strong> If you were just in Zoom, Teams, Discord, or OBS, close that app and test again.</li>
+            </ul>
+          </div>
+
+          <div class="fix-block" id="fix-quiet">
+            <h3>Sound is too quiet or distorted</h3>
+            <p>Turn the Test volume slider above to 60–80%, then adjust your system volume. On Windows, check Volume Mixer (right-click the speaker icon in the taskbar) to make sure your browser's individual slider was not turned down.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AD SPOT 2 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <section class="explainer-section" id="if-it-keeps-failing">
+        <h2>If your speakers keep failing</h2>
+        <p>Work through these free checks before buying replacement gear:</p>
+        <ul>
+          <li>Unplug and firmly reconnect your speaker power cable and audio plug, or toggle Bluetooth off and back on.</li>
+          <li>Confirm the right speaker device is selected as the default output in your operating system settings.</li>
+          <li>Restart your browser or reboot your computer to reset the audio service.</li>
+        </ul>
+        <p>If your built-in laptop speakers rattle, stay faint, or cause echo for people on calls, a simple wired USB headset bypasses your laptop's speaker hardware altogether.</p>
+
+        <div class="disclosure-box">
+          Disclosure: Links below are affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. <a href="disclosure.html">Read the full disclosure</a>.
+        </div>
+
+        <div class="product-list">
+          <div class="product-row">
+            <div class="product-info">
+              <h3>Wired USB headset</h3>
+              <p>Plugs into a USB port with its own built-in audio chip, useful when laptop speakers or headphone jacks act up.</p>
+            </div>
+            <!-- AFFILIATE LINK: USB headset -->
+            <a class="btn" href="#" rel="sponsored noopener">Check current price</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="explainer-section" aria-labelledby="spk-faq-heading">
+        <h2 id="spk-faq-heading">Speaker test FAQ</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Why did nothing play until I tapped a button?</summary>
+            <div class="faq-answer">
+              <p>Browsers block websites from playing sound automatically on page load. Tapping Play test tone or Play chime starts audio cleanly only when you ask for it.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why can I not see an output speaker picker on my browser?</summary>
+            <div class="faq-answer">
+              <p>Only some desktop browsers (such as Chrome and Edge) support choosing an audio output inside a web page. On Safari, Firefox, and mobile browsers, switch your speaker output in your operating system sound settings.</p>
+            </div>
+          </details>
+          <details>
+            <summary>My sound works on YouTube, why do I hear nothing here?</summary>
+            <div class="faq-answer">
+              <p>Check if this browser tab is muted (right-click the tab to check), make sure the Test volume slider above is turned up, and confirm your speakers are not switched to another device.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why is the speaker sound crackling or buzzing?</summary>
+            <div class="faq-answer">
+              <p>Lower the volume slightly to see if the speakers are overdriving, push a 3.5 mm cable all the way into the jack, or try plugging USB speakers into a different port.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does this page need microphone or camera permission?</summary>
+            <div class="faq-answer">
+              <p>No. Playing test sound through your speakers does not ask for microphone or camera access and sends nothing over the internet.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- AD SPOT 3 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <section class="other-tests" aria-label="Test something else">
+        <p class="other-tests-label">Test something else</p>
+        <div class="other-tests-links">
+          <a href="index.html">Full call-ready check</a>
+          <a href="mic-test.html">Mic test</a>
+          <a href="webcam-test.html">Webcam test</a>
+          <a href="headphone-test.html">Left right headphone test</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Call-ready check</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- AD SPOT 4 (sticky bottom banner) -->
+  <div class="ad-slot-sticky" aria-hidden="true"></div>
+
+  <script src="assets/check-logic.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/devices.js"></script>
+  <script src="assets/page-speaker.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Left right headphone test — Call-ready check</title>
+  <meta name="description" content="Run a quick left right headphone test in your browser to check stereo channels, swapped earcups, or one-sided audio. Runs locally on your device." />
+  <link rel="canonical" href="https://welles-carbert.github.io/call-ready-check/headphone-test.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Call-ready check" />
+  <meta property="og:title" content="Left right headphone test — Call-ready check" />
+  <meta property="og:description" content="Run a quick left right headphone test in your browser to check stereo channels, swapped earcups, or one-sided audio. Runs locally on your device." />
+  <meta property="og:url" content="https://welles-carbert.github.io/call-ready-check/headphone-test.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Left right headphone test — Call-ready check",
+        "url": "https://welles-carbert.github.io/call-ready-check/headphone-test.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "description": "Free online left and right stereo headphone test using Web Audio stereo panning.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I know if my headphones are on the right way (left and right)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tap Left only above. You should hear the tone exclusively in your left ear while the L circle lights up. If you hear it in your right ear, your headphones or earbuds are on backward."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did both ears play when I tapped Left only?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your computer or phone probably has Mono Audio turned on in Accessibility settings, or your Bluetooth headset is stuck in hands-free call mode (which combines audio into mono)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is sound only playing in one ear?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "First push a wired 3.5 mm plug firmly all the way into the jack, because a half-seated plug often drops one channel. Next, check the left-right audio balance slider in Windows, macOS, or phone accessibility settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this test for desktop stereo speakers too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tap Left only and Right only to confirm you placed the left and right speakers on the matching sides of your desk."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this headphone test private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The test tones are generated inside your browser with Web Audio. This page does not access your microphone, does not use cookies, and sends nothing to a server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to headphone test</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">Call-ready check</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Full check</a>
+        <a href="mic-test.html">Mic</a>
+        <a href="webcam-test.html">Webcam</a>
+        <a href="speaker-test.html">Speakers</a>
+        <a href="headphone-test.html" aria-current="page">Headphones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1>Left right headphone test</h1>
+
+      <section class="tool-panel" aria-label="Headphone stereo test tool">
+        <div class="lr-stage" aria-hidden="true">
+          <div id="hp-circle-l" class="lr-circle">
+            <span class="lr-letter">L</span>
+            <span class="lr-caption">Left</span>
+          </div>
+          <div id="hp-circle-r" class="lr-circle">
+            <span class="lr-letter">R</span>
+            <span class="lr-caption">Right</span>
+          </div>
+        </div>
+        <p id="hp-active-label" class="lr-active-label">Tap a button below to start</p>
+
+        <div class="btn-row">
+          <button id="hp-sequence" type="button" class="btn btn-primary btn-large">Play L, R, then Both</button>
+          <button id="hp-left" type="button" class="btn">Left only</button>
+          <button id="hp-right" type="button" class="btn">Right only</button>
+          <button id="hp-both" type="button" class="btn">Both</button>
+        </div>
+
+        <div class="control-group">
+          <label for="hp-volume">Test volume</label>
+          <div class="range-row">
+            <input id="hp-volume" class="range-input" type="range" min="10" max="100" value="65" />
+            <span id="hp-volume-value" class="mono">65%</span>
+          </div>
+        </div>
+
+        <div id="hp-status" class="status-display" data-state="idle" role="status" aria-live="polite">
+          Ready to test left and right audio
+          <span class="status-sub">Put on your headphones and tap Play L, R, then Both.</span>
+        </div>
+
+        <div class="confirm-block">
+          <p class="confirm-question">Was it on the correct side?</p>
+          <div class="btn-row">
+            <button type="button" class="btn" data-hp-choice="yes">Yes</button>
+            <button type="button" class="btn" data-hp-choice="swapped">Swapped</button>
+            <button type="button" class="btn" data-hp-choice="one-side">Only one side</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="privacy-line">Runs on your device. Nothing is recorded, uploaded or saved.</p>
+
+      <!-- AD SPOT 1 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <p class="subhead-line">Use this online stereo check to test my headphones, spot swapped earcups, or see why one earbud is silent before a call or game.</p>
+
+      <section class="explainer-section">
+        <h2>How this left right headphone test works</h2>
+        <p>When you tap Play L, R, then Both, your browser creates a smooth tone and routes it through a stereo panner — full left (-1), then full right (+1), then centered in both ears (0). The large L and R circles light up at the exact moment each channel plays so you can tell right away if what you hear matches the screen.</p>
+        <p>You can also tap Left only, Right only, or Both individually to double-check a loose cord or balance setting.</p>
+
+        <h2>What a good result looks like</h2>
+        <p>When L lights up, you should hear sound only in your left ear. When R lights up, you should hear sound only in your right ear. When Both plays, the tone should sound centered and equal in loudness on both sides.</p>
+      </section>
+
+      <section class="explainer-section" id="fix-it">
+        <h2>How to fix headphone problems</h2>
+        <div class="fix-list">
+          <div class="fix-block" id="fix-swapped">
+            <h3>Left and right are swapped</h3>
+            <p>First check the L and R markings printed inside the headband or on each earbud and flip them around if needed. If your headset has a detachable dual-cable (one plug per earcup), make sure the left and right cable ends were not plugged into the opposite earcups. For desktop speakers, physically swap the left and right units on your desk.</p>
+          </div>
+
+          <div class="fix-block" id="fix-one-side">
+            <h3>Sound only plays in one side</h3>
+            <ul>
+              <li><strong>Check the plug:</strong> Push a 3.5 mm jack firmly until it clicks in. Lint inside a phone or laptop jack can also stop a plug from seating fully.</li>
+              <li><strong>Check audio balance:</strong> On Windows, open Settings &gt; System &gt; Sound &gt; your headphones and confirm Left and Right channels match (<a href="https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40fb-671a-2535c5cd56c5" target="_blank" rel="noopener">Windows sound help</a>). On macOS, open System Settings &gt; Sound &gt; Output and center the Balance slider (<a href="https://support.apple.com/guide/mac-help/change-the-sound-output-settings-mchlp2256/mac" target="_blank" rel="noopener">macOS sound help</a>).</li>
+              <li><strong>Test on another device:</strong> Plug the headphones into a phone or second computer. If the same ear stays silent there, the headphone cable or driver inside that earcup is likely broken.</li>
+            </ul>
+          </div>
+
+          <div class="fix-block" id="fix-no-sound">
+            <h3>Both ears play at once, or no sound at all</h3>
+            <p>If Left only plays equally in both ears, turn off Mono Audio in your system Accessibility settings. On Bluetooth headsets, make sure another app like Zoom, Teams, Discord, or OBS is not holding the headset in hands-free call mode, which forces mono audio.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AD SPOT 2 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <section class="explainer-section" id="if-it-keeps-failing">
+        <h2>If your headphones keep failing</h2>
+        <p>Run through the free checks before replacing your pair:</p>
+        <ul>
+          <li>Check the plug, USB adapter, or Bluetooth pairing, and confirm the headset is selected as the active output.</li>
+          <li>Center the Left/Right balance slider in your system sound settings and disable Mono Audio.</li>
+          <li>Restart your browser or reconnect your headset after closing any open call apps.</li>
+        </ul>
+        <p>If one earcup still cuts out when you wiggle the cord, the internal wire is worn out and a fresh wired USB headset is a straightforward replacement for work calls and gaming.</p>
+
+        <div class="disclosure-box">
+          Disclosure: Links below are affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. <a href="disclosure.html">Read the full disclosure</a>.
+        </div>
+
+        <div class="product-list">
+          <div class="product-row">
+            <div class="product-info">
+              <h3>Wired USB headset</h3>
+              <p>Reliable stereo sound and built-in microphone over a single USB connection, no battery to charge.</p>
+            </div>
+            <!-- AFFILIATE LINK: USB headset -->
+            <a class="btn" href="#" rel="sponsored noopener">Check current price</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="explainer-section" aria-labelledby="hp-faq-heading">
+        <h2 id="hp-faq-heading">Headphone test FAQ</h2>
+        <div class="faq-list">
+          <details>
+            <summary>How do I know if my headphones are on the right way (left and right)?</summary>
+            <div class="faq-answer">
+              <p>Tap Left only above. You should hear the tone exclusively in your left ear while the L circle lights up. If you hear it in your right ear, your headphones or earbuds are on backward.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why did both ears play when I tapped Left only?</summary>
+            <div class="faq-answer">
+              <p>Your computer or phone probably has Mono Audio turned on in Accessibility settings, or your Bluetooth headset is stuck in hands-free call mode (which combines audio into mono).</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why is sound only playing in one ear?</summary>
+            <div class="faq-answer">
+              <p>First push a wired 3.5 mm plug firmly all the way into the jack, because a half-seated plug often drops one channel. Next, check the left-right audio balance slider in Windows, macOS, or phone accessibility settings.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I use this test for desktop stereo speakers too?</summary>
+            <div class="faq-answer">
+              <p>Yes. Tap Left only and Right only to confirm you placed the left and right speakers on the matching sides of your desk.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Is this headphone test private?</summary>
+            <div class="faq-answer">
+              <p>Yes. The test tones are generated inside your browser with Web Audio. This page does not access your microphone, does not use cookies, and sends nothing to a server.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- AD SPOT 3 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <section class="other-tests" aria-label="Test something else">
+        <p class="other-tests-label">Test something else</p>
+        <div class="other-tests-links">
+          <a href="index.html">Full call-ready check</a>
+          <a href="mic-test.html">Mic test</a>
+          <a href="webcam-test.html">Webcam test</a>
+          <a href="speaker-test.html">Speaker test</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Call-ready check</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- AD SPOT 4 (sticky bottom banner) -->
+  <div class="ad-slot-sticky" aria-hidden="true"></div>
+
+  <script src="assets/check-logic.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/devices.js"></script>
+  <script src="assets/page-headphone.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Call-ready check",
+  "description": "Free browser-based mic, webcam, speaker, and left-right headphone test. Runs on your device with no uploads or accounts.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call-ready check — Test mic, webcam, speakers and headphones</title>
+  <meta name="description" content="Run a quick browser check for your microphone, webcam, speakers, and left-right headphones before a call. Nothing is uploaded, recorded, or saved." />
+  <link rel="canonical" href="https://welles-carbert.github.io/call-ready-check/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Call-ready check" />
+  <meta property="og:title" content="Call-ready check — Test mic, webcam, speakers and headphones" />
+  <meta property="og:description" content="Run a quick browser check for your microphone, webcam, speakers, and left-right headphones before a call. Nothing is uploaded, recorded, or saved." />
+  <meta property="og:url" content="https://welles-carbert.github.io/call-ready-check/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Call-ready check",
+        "url": "https://welles-carbert.github.io/call-ready-check/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires a modern browser with Web Audio and MediaDevices support.",
+        "description": "Free browser-based microphone, webcam, speaker, and left-right headphone check that runs locally on your device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this check record or upload my audio or video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every test runs locally inside your browser using standard Web Audio and MediaDevices APIs. Nothing is sent to a server, and nothing is saved after you close or leave the page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does the full check take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually under a minute. You can step through your microphone, camera, speakers, and headphones in order, or skip any device you do not need for your call."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my camera light stay off until I tapped Start?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This tool never asks for microphone or camera access on page load. Your camera only turns on after you tap Start camera, and all tracks stop as soon as you leave the camera step or close the tab."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will a pass here mean Zoom, Teams, or Google Meet will work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A pass confirms your hardware and browser permissions work. If a meeting app still cannot hear or see you, check that the same device is chosen inside that app's audio and video settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I test just one device instead of all four?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the links in the top menu to open the standalone mic, webcam, speaker, or headphone check directly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to check</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">Call-ready check</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Full check</a>
+        <a href="mic-test.html">Mic</a>
+        <a href="webcam-test.html">Webcam</a>
+        <a href="speaker-test.html">Speakers</a>
+        <a href="headphone-test.html">Headphones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1>Call-ready check</h1>
+      <p class="lead">Check your microphone, camera, speakers, and headphones in under a minute before a call, interview, or class.</p>
+
+      <section id="check-app" class="tool-panel" aria-label="All-in-one device check">
+        <div id="step-bar" class="step-bar" hidden aria-label="Check progress">
+          <span id="step-ind-mic" class="step-item" data-current="false" data-status="skipped">1. Mic</span>
+          <span aria-hidden="true">/</span>
+          <span id="step-ind-camera" class="step-item" data-current="false" data-status="skipped">2. Camera</span>
+          <span aria-hidden="true">/</span>
+          <span id="step-ind-speakers" class="step-item" data-current="false" data-status="skipped">3. Speakers</span>
+          <span aria-hidden="true">/</span>
+          <span id="step-ind-headphones" class="step-item" data-current="false" data-status="skipped">4. Headphones</span>
+        </div>
+
+        <!-- Intro screen -->
+        <div id="view-intro">
+          <p>You will test four things, one step at a time, and get a plain pass or problem card at the end. You can skip any step you do not need.</p>
+          <div class="btn-row">
+            <button id="btn-start-check" type="button" class="btn btn-primary btn-large">Start check</button>
+          </div>
+        </div>
+
+        <!-- Step 1: Microphone -->
+        <div id="view-mic" hidden>
+          <h2>Step 1 of 4: Microphone</h2>
+          <p class="muted">Tap Start microphone, allow access, and speak normally for a second.</p>
+
+          <div class="btn-row">
+            <button id="idx-mic-start" type="button" class="btn btn-primary btn-large">Start microphone</button>
+            <button id="idx-mic-stop" type="button" class="btn btn-danger" hidden>Stop microphone</button>
+          </div>
+
+          <div class="meter-wrap">
+            <div class="meter-header">
+              <span>Live input level</span>
+              <span id="idx-mic-val" class="mono">0%</span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div id="idx-mic-fill" class="meter-fill" data-heard="false"></div>
+            </div>
+          </div>
+
+          <div id="idx-mic-status" class="status-display" data-state="idle" role="status" aria-live="polite">
+            Ready to test microphone
+            <span class="status-sub">Tap Start microphone and speak a sentence.</span>
+          </div>
+
+          <div class="control-group">
+            <label for="idx-mic-device">Input device</label>
+            <select id="idx-mic-device" class="select-input">
+              <option value="">Default microphone</option>
+            </select>
+            <p class="control-hint">Device names appear after you allow microphone access.</p>
+          </div>
+
+          <div id="idx-mic-error" class="error-box" hidden></div>
+
+          <div class="wizard-footer">
+            <button id="idx-mic-skip" type="button" class="btn">Skip mic</button>
+            <button id="idx-mic-next" type="button" class="btn btn-primary">Next: Camera</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Camera -->
+        <div id="view-camera" hidden>
+          <h2>Step 2 of 4: Camera</h2>
+          <p class="muted">Tap Start camera to verify your picture. The camera turns off automatically when you move on.</p>
+
+          <div class="btn-row">
+            <button id="idx-cam-start" type="button" class="btn btn-primary btn-large">Start camera</button>
+            <button id="idx-cam-stop" type="button" class="btn btn-danger" hidden>Stop camera</button>
+            <button id="idx-cam-mirror" type="button" class="btn" aria-pressed="true">Mirror: On</button>
+          </div>
+
+          <div class="video-stage">
+            <video id="idx-cam-video" playsinline muted autoplay class="is-mirrored"></video>
+            <div id="idx-cam-placeholder" class="video-placeholder">Camera preview appears here after you tap Start camera.</div>
+          </div>
+
+          <div id="idx-cam-specs" class="specs-row"></div>
+
+          <div id="idx-cam-status" class="status-display" data-state="idle" role="status" aria-live="polite">
+            Ready to test camera
+            <span class="status-sub">Tap Start camera to see your live preview.</span>
+          </div>
+
+          <div class="control-group">
+            <label for="idx-cam-device">Camera</label>
+            <select id="idx-cam-device" class="select-input">
+              <option value="">Default camera</option>
+            </select>
+            <p class="control-hint">Camera names appear after you allow camera access.</p>
+          </div>
+
+          <div id="idx-cam-error" class="error-box" hidden></div>
+
+          <div class="wizard-footer">
+            <button id="idx-cam-skip" type="button" class="btn">Skip camera</button>
+            <button id="idx-cam-next" type="button" class="btn btn-primary">Next: Speakers</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Speakers -->
+        <div id="view-speakers" hidden>
+          <h2>Step 3 of 4: Speakers</h2>
+          <p class="muted">Play a short tone or chime and confirm you can hear it.</p>
+
+          <div class="btn-row">
+            <button id="idx-spk-tone" type="button" class="btn btn-primary btn-large">Play test tone</button>
+            <button id="idx-spk-chime" type="button" class="btn">Play chime</button>
+          </div>
+
+          <div class="control-group">
+            <label for="idx-spk-volume">Test volume</label>
+            <div class="range-row">
+              <input id="idx-spk-volume" class="range-input" type="range" min="10" max="100" value="60" />
+              <span id="idx-spk-volume-val" class="mono">60%</span>
+            </div>
+          </div>
+
+          <div id="idx-spk-status" class="status-display" data-state="idle" role="status" aria-live="polite">
+            Ready to test speakers
+            <span class="status-sub">Tap Play test tone or Play chime.</span>
+          </div>
+
+          <div class="confirm-block">
+            <p class="confirm-question">Did you hear it?</p>
+            <div class="btn-row">
+              <button id="idx-spk-yes" type="button" class="btn">Yes, I heard it</button>
+              <button id="idx-spk-no" type="button" class="btn">No, heard nothing</button>
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <button id="idx-spk-skip" type="button" class="btn">Skip speakers</button>
+            <button id="idx-spk-next" type="button" class="btn btn-primary">Next: Headphones</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Headphones -->
+        <div id="view-headphones" hidden>
+          <h2>Step 4 of 4: Headphones (Left and Right)</h2>
+          <p class="muted">Check that left plays in your left ear and right plays in your right ear.</p>
+
+          <div class="lr-stage" aria-hidden="true">
+            <div id="idx-hp-l" class="lr-circle">
+              <span class="lr-letter">L</span>
+              <span class="lr-caption">Left</span>
+            </div>
+            <div id="idx-hp-r" class="lr-circle">
+              <span class="lr-letter">R</span>
+              <span class="lr-caption">Right</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="idx-hp-seq" type="button" class="btn btn-primary btn-large">Play L, R, then Both</button>
+            <button id="idx-hp-left" type="button" class="btn">Left</button>
+            <button id="idx-hp-right" type="button" class="btn">Right</button>
+            <button id="idx-hp-both" type="button" class="btn">Both</button>
+          </div>
+
+          <div id="idx-hp-status" class="status-display" data-state="idle" role="status" aria-live="polite">
+            Ready to test headphones
+            <span class="status-sub">Tap Play L, R, then Both.</span>
+          </div>
+
+          <div class="confirm-block">
+            <p class="confirm-question">Was it on the correct side?</p>
+            <div class="btn-row">
+              <button type="button" class="btn" data-idx-hp-choice="yes">Yes</button>
+              <button type="button" class="btn" data-idx-hp-choice="swapped">Swapped</button>
+              <button type="button" class="btn" data-idx-hp-choice="one-side">Only one side</button>
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <button id="idx-hp-skip" type="button" class="btn">Skip headphones</button>
+            <button id="idx-hp-finish" type="button" class="btn btn-primary">See result card</button>
+          </div>
+        </div>
+
+        <!-- Result Card -->
+        <div id="view-results" hidden>
+          <h2>Your call-ready result</h2>
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th scope="col">Device</th>
+                <th scope="col">Result</th>
+                <th scope="col">Next step</th>
+              </tr>
+            </thead>
+            <tbody id="result-rows"></tbody>
+          </table>
+
+          <div class="btn-row">
+            <button id="btn-copy-result" type="button" class="btn btn-primary">Copy result</button>
+            <button id="btn-restart-check" type="button" class="btn">Run check again</button>
+          </div>
+          <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <p class="privacy-line">Runs on your device. Nothing is recorded, uploaded or saved.</p>
+
+      <!-- AD SPOT 1 of 3 -->
+      <div class="ad-slot ad-slot--after-result" aria-hidden="true"></div>
+
+      <section class="other-tests" aria-label="Single device tests">
+        <p class="other-tests-label">Need only one test? Jump straight to a single device:</p>
+        <div class="other-tests-links">
+          <a href="mic-test.html">Mic test</a>
+          <a href="webcam-test.html">Webcam test</a>
+          <a href="speaker-test.html">Speaker test</a>
+          <a href="headphone-test.html">Left right headphone test</a>
+        </div>
+      </section>
+
+      <section class="explainer-section">
+        <h2>How this check works</h2>
+        <p>Before an interview, online class, or team meeting, the fastest way to avoid the "can you hear me?" scramble is to test each piece of hardware in the same browser you use for calls. This check walks through your microphone, webcam, speakers, and headphones in order without installing software or creating an account.</p>
+        <p>Every test uses built-in browser features. Your microphone is measured with a live audio meter, your camera shows its actual resolution and frame rate reported by the browser, your speakers play a clean generated tone, and your headphones test left and right stereo separation. When any device fails, the result card gives you a direct link to the exact fix for that problem.</p>
+      </section>
+
+      <!-- AD SPOT 2 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <section class="explainer-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Does this check record or upload my audio or video?</summary>
+            <div class="faq-answer">
+              <p>No. Every test runs locally inside your browser using standard Web Audio and MediaDevices APIs. Nothing is sent to a server, and nothing is saved after you close or leave the page.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How long does the full check take?</summary>
+            <div class="faq-answer">
+              <p>Usually under a minute. You can step through your microphone, camera, speakers, and headphones in order, or skip any device you do not need for your call.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why did my camera light stay off until I tapped Start?</summary>
+            <div class="faq-answer">
+              <p>This tool never asks for microphone or camera access on page load. Your camera only turns on after you tap Start camera, and all tracks stop as soon as you leave the camera step or close the tab.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Will a pass here mean Zoom, Teams, or Google Meet will work?</summary>
+            <div class="faq-answer">
+              <p>A pass confirms your hardware and browser permissions work. If a meeting app still cannot hear or see you, check that the same device is chosen inside that app's audio and video settings.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I test just one device instead of all four?</summary>
+            <div class="faq-answer">
+              <p>Yes. Use the links in the top menu to open the standalone mic, webcam, speaker, or headphone check directly.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- AD SPOT 3 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Call-ready check</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- AD SPOT 4 (sticky bottom banner) -->
+  <div class="ad-slot-sticky" aria-hidden="true"></div>
+
+  <script src="assets/check-logic.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/devices.js"></script>
+  <script src="assets/page-index.js"></script>
+</body>
+</html>

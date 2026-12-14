@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webcam test: check your camera online — Call-ready check</title>
+  <meta name="description" content="Check your webcam online with a live preview, mirror toggle, camera switcher, and real resolution and frame rate readout. Runs privately on your device." />
+  <link rel="canonical" href="https://welles-carbert.github.io/call-ready-check/webcam-test.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Call-ready check" />
+  <meta property="og:title" content="Webcam test: check your camera online — Call-ready check" />
+  <meta property="og:description" content="Check your webcam online with a live preview, mirror toggle, camera switcher, and real resolution and frame rate readout. Runs privately on your device." />
+  <meta property="og:url" content="https://welles-carbert.github.io/call-ready-check/webcam-test.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Webcam test — Call-ready check",
+        "url": "https://welles-carbert.github.io/call-ready-check/webcam-test.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "description": "Free online webcam test with live video preview, mirror toggle, camera picker, and resolution and frame rate display.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my webcam video recorded or sent anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The live preview stays completely inside your browser tab. No frames are captured, uploaded, or stored anywhere."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my webcam blurry or grainy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The two most common causes are a smudged lens and dim lighting. Wipe the lens with a soft cloth and face a window or desk lamp so the camera does not have to boost brightness."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Mirror button change how other people see me on a call?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The mirror toggle only flips your preview on this page so it feels like looking in a mirror. Turn Mirror off to see how text behind you looks to other people on a call."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know my camera turned off after the test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tap Stop camera and this page immediately closes every video track so your hardware camera light turns off. Closing or leaving the tab stops all tracks automatically too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the preview show black video even though the camera light is on?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check for a physical sliding privacy shutter over your laptop lens, or a camera toggle key on the top row of your keyboard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my resolution lower than what my webcam box says?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browsers request a standard 720p stream by default unless an app asks for higher resolution, and some cameras drop resolution in low light to keep the frame rate smooth."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to webcam test</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">Call-ready check</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Full check</a>
+        <a href="mic-test.html">Mic</a>
+        <a href="webcam-test.html" aria-current="page">Webcam</a>
+        <a href="speaker-test.html">Speakers</a>
+        <a href="headphone-test.html">Headphones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1>Webcam test: check your camera online</h1>
+
+      <section class="tool-panel" aria-label="Webcam test tool">
+        <div class="btn-row">
+          <button id="cam-start" type="button" class="btn btn-primary btn-large">Start camera</button>
+          <button id="cam-stop" type="button" class="btn btn-danger btn-large" hidden>Stop camera</button>
+          <button id="cam-mirror" type="button" class="btn" aria-pressed="true">Mirror: On</button>
+        </div>
+
+        <div class="video-stage">
+          <video id="cam-video" playsinline muted autoplay class="is-mirrored"></video>
+          <div id="cam-placeholder" class="video-placeholder">Tap Start camera to open your live preview.</div>
+        </div>
+
+        <div id="cam-specs" class="specs-row">
+          <span>Resolution: <strong>—</strong></span>
+          <span>Frame rate: <strong>—</strong></span>
+        </div>
+
+        <div id="cam-status" class="status-display" data-state="idle" role="status" aria-live="polite">
+          Ready to check your camera
+          <span class="status-sub">Your camera stays off until you tap Start camera.</span>
+        </div>
+
+        <div class="control-group">
+          <label for="cam-device">Camera</label>
+          <select id="cam-device" class="select-input">
+            <option value="">Default camera</option>
+          </select>
+          <p id="cam-device-hint" class="control-hint">Camera names appear after you allow camera access.</p>
+        </div>
+
+        <div id="cam-error" class="error-box" hidden></div>
+      </section>
+
+      <p class="privacy-line">Runs on your device. Nothing is recorded, uploaded or saved.</p>
+
+      <!-- AD SPOT 1 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <p class="subhead-line">Use this online camera test to check my webcam framing, lighting, and video quality before joining a meeting or class.</p>
+
+      <section class="explainer-section">
+        <h2>How this webcam test works</h2>
+        <p>When you tap Start camera, your browser asks permission to open your video device and displays the live feed directly in the preview box above. The tool reads the actual width, height, and frame rate reported by your browser's video track so you can confirm what your camera is sending.</p>
+        <p>When you are done checking your framing or lighting, tap Stop camera. That releases every video track right away so the indicator light next to your lens turns off.</p>
+
+        <h2>What a good result looks like</h2>
+        <p>For most video calls, a clear 1280 × 720 (720p) or 1920 × 1080 (1080p) image at 24 to 30 fps looks sharp and smooth. Check that your face is evenly lit from the front rather than silhouetted by a bright window behind you, and toggle Mirror off if you plan to hold up text or a whiteboard.</p>
+      </section>
+
+      <section class="explainer-section" id="fix-it">
+        <h2>How to fix webcam problems</h2>
+        <div class="fix-list">
+          <div class="fix-block" id="fix-blocked">
+            <h3>Your browser blocked the camera</h3>
+            <p>If permission was denied or switched off, allow camera access for this site and reload:</p>
+            <ul>
+              <li><strong>Chrome:</strong> Click the tune or lock icon next to the address bar, set Camera to Allow, and reload. (<a href="https://support.google.com/chrome/answer/2693767" target="_blank" rel="noopener">Official Chrome help</a>)</li>
+              <li><strong>Edge:</strong> Click the lock icon in the address bar, change Camera to Allow, and reload. (<a href="https://support.microsoft.com/en-us/microsoft-edge/windows-camera-microphone-and-privacy-a83257bc-e990-d54a-d212-b5e41fbcdc85" target="_blank" rel="noopener">Official Edge help</a>)</li>
+              <li><strong>Safari (Mac):</strong> Open Safari &gt; Settings &gt; Websites &gt; Camera, set this site to Allow, and reload. (<a href="https://support.apple.com/guide/safari/websites-ibrwe2159f50/mac" target="_blank" rel="noopener">Official Safari help</a>)</li>
+              <li><strong>Firefox:</strong> Click the crossed-out camera icon in the address bar, clear the block, and tap Start camera again. (<a href="https://support.mozilla.org/en-US/kb/how-manage-your-camera-and-microphone-permissions" target="_blank" rel="noopener">Official Firefox help</a>)</li>
+              <li><strong>Windows privacy:</strong> Go to Settings &gt; Privacy &amp; security &gt; Camera and turn on camera access for apps and your browser. (<a href="https://support.microsoft.com/en-us/windows/manage-app-permissions-for-your-camera-in-windows-87ebc757-1f87-7bbf-84b5-0686afb6ca6b" target="_blank" rel="noopener">Windows privacy help</a>)</li>
+              <li><strong>macOS privacy:</strong> Go to System Settings &gt; Privacy &amp; Security &gt; Camera and enable your browser. (<a href="https://support.apple.com/guide/mac-help/control-access-to-the-camera-on-mac-mchlf6d108da/mac" target="_blank" rel="noopener">macOS privacy help</a>)</li>
+            </ul>
+          </div>
+
+          <div class="fix-block" id="fix-not-found">
+            <h3>No camera was found</h3>
+            <p>Your browser could not detect a connected camera. Check that an external USB webcam is plugged firmly into a working port (try plugging directly into the computer instead of a hub), and check if your laptop has a hardware camera switch or keyboard key that disables the webcam.</p>
+          </div>
+
+          <div class="fix-block" id="fix-busy">
+            <h3>Another app is using your camera</h3>
+            <p>Only one app at a time can usually read a webcam, especially on Windows. Close Zoom, Teams, Discord, OBS, or another browser tab that has video open, then tap Start camera again.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AD SPOT 2 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <section class="explainer-section" id="if-it-keeps-failing">
+        <h2>If your webcam keeps failing</h2>
+        <p>Try the free fixes first before replacing any hardware:</p>
+        <ul>
+          <li>Wipe the lens gently and move a desk lamp behind your screen so light hits your face.</li>
+          <li>Unplug and reconnect a USB camera into a different port, and pick it in the Camera list above.</li>
+          <li>Restart your browser or reboot your computer if the camera froze after a previous call.</li>
+        </ul>
+        <p>If your built-in laptop camera is damaged or still looks dim and washed out, an external 1080p webcam or simple front light makes a noticeable difference.</p>
+
+        <div class="disclosure-box">
+          Disclosure: Links below are affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. <a href="disclosure.html">Read the full disclosure</a>.
+        </div>
+
+        <div class="product-list">
+          <div class="product-row">
+            <div class="product-info">
+              <h3>1080p USB webcam</h3>
+              <p>Clips to the top of a monitor or laptop lid and plugs in over USB with no extra setup.</p>
+            </div>
+            <!-- AFFILIATE LINK: 1080p webcam -->
+            <a class="btn" href="#" rel="sponsored noopener">Check current price</a>
+          </div>
+          <div class="product-row">
+            <div class="product-info">
+              <h3>Clip-on ring light</h3>
+              <p>Adds even front lighting for dark rooms so your existing webcam looks much clearer.</p>
+            </div>
+            <!-- AFFILIATE LINK: Clip-on ring light -->
+            <a class="btn" href="#" rel="sponsored noopener">Check current price</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="explainer-section" aria-labelledby="cam-faq-heading">
+        <h2 id="cam-faq-heading">Webcam test FAQ</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Is my webcam video recorded or sent anywhere?</summary>
+            <div class="faq-answer">
+              <p>No. The live preview stays completely inside your browser tab. No frames are captured, uploaded, or stored anywhere.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why is my webcam blurry or grainy?</summary>
+            <div class="faq-answer">
+              <p>The two most common causes are a smudged lens and dim lighting. Wipe the lens with a soft cloth and face a window or desk lamp so the camera does not have to boost brightness.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does the Mirror button change how other people see me on a call?</summary>
+            <div class="faq-answer">
+              <p>No. The mirror toggle only flips your preview on this page so it feels like looking in a mirror. Turn Mirror off to see how text behind you looks to other people on a call.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I know my camera turned off after the test?</summary>
+            <div class="faq-answer">
+              <p>Tap Stop camera and this page immediately closes every video track so your hardware camera light turns off. Closing or leaving the tab stops all tracks automatically too.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why does the preview show black video even though the camera light is on?</summary>
+            <div class="faq-answer">
+              <p>Check for a physical sliding privacy shutter over your laptop lens, or a camera toggle key on the top row of your keyboard.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why is my resolution lower than what my webcam box says?</summary>
+            <div class="faq-answer">
+              <p>Browsers request a standard 720p stream by default unless an app asks for higher resolution, and some cameras drop resolution in low light to keep the frame rate smooth.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- AD SPOT 3 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <section class="other-tests" aria-label="Test something else">
+        <p class="other-tests-label">Test something else</p>
+        <div class="other-tests-links">
+          <a href="index.html">Full call-ready check</a>
+          <a href="mic-test.html">Mic test</a>
+          <a href="speaker-test.html">Speaker test</a>
+          <a href="headphone-test.html">Left right headphone test</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Call-ready check</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- AD SPOT 4 (sticky bottom banner) -->
+  <div class="ad-slot-sticky" aria-hidden="true"></div>
+
+  <script src="assets/check-logic.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/devices.js"></script>
+  <script src="assets/page-webcam.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mic test: check your microphone online — Call-ready check</title>
+  <meta name="description" content="Test your microphone online with a live sound meter and 5-second playback check. Runs locally in your browser with nothing uploaded or saved." />
+  <link rel="canonical" href="https://welles-carbert.github.io/call-ready-check/mic-test.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Call-ready check" />
+  <meta property="og:title" content="Mic test: check your microphone online — Call-ready check" />
+  <meta property="og:description" content="Test your microphone online with a live sound meter and 5-second playback check. Runs locally in your browser with nothing uploaded or saved." />
+  <meta property="og:url" content="https://welles-carbert.github.io/call-ready-check/mic-test.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Mic test — Call-ready check",
+        "url": "https://welles-carbert.github.io/call-ready-check/mic-test.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "description": "Free online microphone test with a live level bar, input picker, and 5-second local playback check.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this microphone test private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Your microphone audio stays inside your browser. The 5-second playback clip is stored only in temporary browser memory and deleted when you discard it, finish playing it, or leave the page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my mic so quiet even though the bar moves?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check that you selected your headset or USB mic in the device picker instead of a laptop mic sitting further away. Then raise the input volume slider in Windows Sound settings or macOS Sound settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do the device names say Microphone 1 instead of my headset name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browsers hide exact hardware names for privacy until you allow microphone access once. Tap Start mic test and allow permission, and the real device names will load in the list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My mic works here but not in Zoom, Teams, or Discord. Why?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desktop apps have their own microphone selector and mute toggle. Open that app's audio settings and pick the exact same microphone name that passed here."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the bar move when I am not talking?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Small movement at the left end of the bar is normal room noise from a fan, keyboard, or air conditioner. If the bar stays high while you are silent, lower your microphone gain or move the mic away from computer fans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I test a Bluetooth headset microphone on a phone or laptop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Connect your Bluetooth headset first, tap Start mic test, and choose the headset in the input device picker. If it sounds muffled during playback, that is normal for Bluetooth hands-free call mode."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to mic test</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">Call-ready check</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Full check</a>
+        <a href="mic-test.html" aria-current="page">Mic</a>
+        <a href="webcam-test.html">Webcam</a>
+        <a href="speaker-test.html">Speakers</a>
+        <a href="headphone-test.html">Headphones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1>Mic test: check your microphone online</h1>
+
+      <section class="tool-panel" aria-label="Microphone test tool">
+        <div class="btn-row">
+          <button id="mic-start" type="button" class="btn btn-primary btn-large">Start mic test</button>
+          <button id="mic-stop" type="button" class="btn btn-danger btn-large" hidden>Stop mic</button>
+          <button id="mic-record" type="button" class="btn" disabled>Record 5 seconds</button>
+        </div>
+
+        <div class="meter-wrap">
+          <div class="meter-header">
+            <span>Live microphone level</span>
+            <span id="mic-meter-value" class="mono">0%</span>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div id="mic-meter-fill" class="meter-fill" data-heard="false"></div>
+          </div>
+        </div>
+
+        <div id="mic-status" class="status-display" data-state="idle" role="status" aria-live="polite">
+          Ready to check your mic
+          <span class="status-sub">Tap Start mic test, allow access, and say a few words.</span>
+        </div>
+
+        <div id="mic-playback" class="playback-box" hidden>
+          <p><strong>5-second playback</strong> — kept only in your browser memory.</p>
+          <audio id="mic-audio" controls></audio>
+          <div class="btn-row">
+            <button id="mic-discard" type="button" class="btn">Discard clip</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="mic-device">Input device</label>
+          <select id="mic-device" class="select-input">
+            <option value="">Default microphone</option>
+          </select>
+          <p id="mic-device-hint" class="control-hint">Device names appear after you allow microphone access.</p>
+        </div>
+
+        <div id="mic-error" class="error-box" hidden></div>
+      </section>
+
+      <p class="privacy-line">Runs on your device. Nothing is recorded, uploaded or saved.</p>
+
+      <!-- AD SPOT 1 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <p class="subhead-line">Use this online mic check whenever you want to test my microphone before a call or confirm "is my mic working" after plugging in a headset.</p>
+
+      <section class="explainer-section">
+        <h2>How this microphone test works</h2>
+        <p>When you tap Start mic test, your browser asks for permission to read audio from your selected input. The horizontal level bar reads your voice in real time using the browser's built-in Web Audio analyzer. Once steady sound registers for about half a second, the bar and status box turn green to confirm your microphone is live.</p>
+        <p>If you want to hear how you actually sound to other people — checking for echo, static, or muffled speech — tap Record 5 seconds. Your browser holds that short clip in local memory so you can play it back once, then throws it away.</p>
+
+        <h2>What a good result looks like</h2>
+        <p>When you speak at normal conversation volume, the level bar should move comfortably into the middle range (roughly 25% to 75%) and drop near 0% when you stop talking. If the bar hits 100% constantly, your input gain is too high and your voice may distort. If it barely moves while you speak clearly, your gain is too low or the wrong mic is selected.</p>
+      </section>
+
+      <section class="explainer-section" id="fix-it">
+        <h2>How to fix microphone problems</h2>
+        <div class="fix-list">
+          <div class="fix-block" id="fix-blocked">
+            <h3>Your browser blocked the microphone</h3>
+            <p>If permission was denied or turned off, unblock your browser first, then reload this page:</p>
+            <ul>
+              <li><strong>Chrome:</strong> Click the tune or lock icon beside the address bar, set Microphone to Allow, and reload. (<a href="https://support.google.com/chrome/answer/2693767" target="_blank" rel="noopener">Official Chrome help</a>)</li>
+              <li><strong>Edge:</strong> Click the lock icon beside the address bar, allow Microphone, and reload. (<a href="https://support.microsoft.com/en-us/microsoft-edge/windows-camera-microphone-and-privacy-a83257bc-e990-d54a-d212-b5e41fbcdc85" target="_blank" rel="noopener">Official Edge help</a>)</li>
+              <li><strong>Safari (Mac):</strong> Open Safari &gt; Settings &gt; Websites &gt; Microphone, set this site to Allow, and refresh. (<a href="https://support.apple.com/guide/safari/websites-ibrwe2159f50/mac" target="_blank" rel="noopener">Official Safari help</a>)</li>
+              <li><strong>Firefox:</strong> Click the crossed-out microphone icon in the address bar, remove the block, and click Start again. (<a href="https://support.mozilla.org/en-US/kb/how-manage-your-camera-and-microphone-permissions" target="_blank" rel="noopener">Official Firefox help</a>)</li>
+              <li><strong>Windows privacy:</strong> Open Settings &gt; Privacy &amp; security &gt; Microphone and make sure microphone access and desktop app access are on. (<a href="https://support.microsoft.com/en-us/windows/turn-on-app-permissions-for-your-microphone-in-windows-10-94991183-f69d-b4cf-4679-c98ca45f577a" target="_blank" rel="noopener">Windows privacy help</a>)</li>
+              <li><strong>macOS privacy:</strong> Open System Settings &gt; Privacy &amp; Security &gt; Microphone and turn on the switch next to your browser. (<a href="https://support.apple.com/guide/mac-help/control-access-to-the-microphone-on-mac-mchla1b1e1fe/mac" target="_blank" rel="noopener">macOS privacy help</a>)</li>
+            </ul>
+          </div>
+
+          <div class="fix-block" id="fix-not-found">
+            <h3>No microphone was found</h3>
+            <p>This means the browser cannot see any active audio input. Unplug and firmly reconnect your USB mic or 3.5 mm headset plug, check that Bluetooth headphones are paired and powered on, and verify your laptop does not have a physical mic mute key turned on.</p>
+          </div>
+
+          <div class="fix-block" id="fix-busy">
+            <h3>Another app is using your microphone</h3>
+            <p>Some programs lock the audio input so other apps cannot read it. Close Zoom, Teams, Discord, OBS, or another browser tab that has a call open, then tap Start mic test again.</p>
+          </div>
+
+          <div class="fix-block" id="fix-quiet">
+            <h3>No sound detected or voice is too quiet</h3>
+            <p>Check for a physical mute switch on your headset wire or USB microphone body. Next, open the Input device picker above and try another listed device — many computers default to a monitor or webcam mic instead of your headset.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AD SPOT 2 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <section class="explainer-section" id="if-it-keeps-failing">
+        <h2>If your microphone keeps failing</h2>
+        <p>Before spending money on new gear, run through the free fixes first:</p>
+        <ul>
+          <li>Plug USB headsets or microphones directly into your computer instead of an unpowered hub.</li>
+          <li>Confirm the right input is chosen in your operating system's Sound settings, not just inside your browser.</li>
+          <li>Restart your browser — and if it still stays silent, reboot your computer to clear stuck audio drivers.</li>
+        </ul>
+        <p>If your built-in laptop mic still sounds muffled or cuts out after those steps, a dedicated wired USB option is usually the most reliable upgrade for calls.</p>
+
+        <div class="disclosure-box">
+          Disclosure: Links below are affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. <a href="disclosure.html">Read the full disclosure</a>.
+        </div>
+
+        <div class="product-list">
+          <div class="product-row">
+            <div class="product-info">
+              <h3>USB headset with boom microphone</h3>
+              <p>Keeps the microphone close to your mouth and cuts out room echo during calls.</p>
+            </div>
+            <!-- AFFILIATE LINK: USB headset with mic -->
+            <a class="btn" href="#" rel="sponsored noopener">Check current price</a>
+          </div>
+          <div class="product-row">
+            <div class="product-info">
+              <h3>Budget USB desk microphone</h3>
+              <p>Plugs straight into a USB port with no audio interface needed, good if you prefer not to wear a headset.</p>
+            </div>
+            <!-- AFFILIATE LINK: Budget USB mic -->
+            <a class="btn" href="#" rel="sponsored noopener">Check current price</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="explainer-section" aria-labelledby="mic-faq-heading">
+        <h2 id="mic-faq-heading">Microphone test FAQ</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Is this microphone test private?</summary>
+            <div class="faq-answer">
+              <p>Yes. Your microphone audio stays inside your browser. The 5-second playback clip is stored only in temporary browser memory and deleted when you discard it, finish playing it, or leave the page.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why is my mic so quiet even though the bar moves?</summary>
+            <div class="faq-answer">
+              <p>Check that you selected your headset or USB mic in the device picker instead of a laptop mic sitting further away. Then raise the input volume slider in Windows Sound settings or macOS Sound settings.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why do the device names say Microphone 1 instead of my headset name?</summary>
+            <div class="faq-answer">
+              <p>Browsers hide exact hardware names for privacy until you allow microphone access once. Tap Start mic test and allow permission, and the real device names will load in the list.</p>
+            </div>
+          </details>
+          <details>
+            <summary>My mic works here but not in Zoom, Teams, or Discord. Why?</summary>
+            <div class="faq-answer">
+              <p>Desktop apps have their own microphone selector and mute toggle. Open that app's audio settings and pick the exact same microphone name that passed here.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why does the bar move when I am not talking?</summary>
+            <div class="faq-answer">
+              <p>Small movement at the left end of the bar is normal room noise from a fan, keyboard, or air conditioner. If the bar stays high while you are silent, lower your microphone gain or move the mic away from computer fans.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I test a Bluetooth headset microphone on a phone or laptop?</summary>
+            <div class="faq-answer">
+              <p>Yes. Connect your Bluetooth headset first, tap Start mic test, and choose the headset in the input device picker. If it sounds muffled during playback, that is normal for Bluetooth hands-free call mode.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- AD SPOT 3 of 3 -->
+      <div class="ad-slot" aria-hidden="true"></div>
+
+      <section class="other-tests" aria-label="Test something else">
+        <p class="other-tests-label">Test something else</p>
+        <div class="other-tests-links">
+          <a href="index.html">Full call-ready check</a>
+          <a href="webcam-test.html">Webcam test</a>
+          <a href="speaker-test.html">Speaker test</a>
+          <a href="headphone-test.html">Left right headphone test</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Call-ready check</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- AD SPOT 4 (sticky bottom banner) -->
+  <div class="ad-slot-sticky" aria-hidden="true"></div>
+
+  <script src="assets/check-logic.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/devices.js"></script>
+  <script src="assets/page-mic.js"></script>
+</body>
+</html>
