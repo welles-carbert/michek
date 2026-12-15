@@ -131,7 +131,7 @@
         choiceButtons[j].classList.toggle('btn-selected', choiceButtons[j] === btn);
       }
       var result = Logic.evaluateHeadphoneChoice(choice);
-      setStatus(result.status, result.label + ' — ' + btn.textContent.trim(), result.message);
+      setStatus(result.status, result.label + ': ' + btn.textContent.trim(), result.message);
     });
   }
 })();

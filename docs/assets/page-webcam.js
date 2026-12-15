@@ -41,7 +41,7 @@
 
   function updateSpecs() {
     if (!camHandle) {
-      specsEl.innerHTML = '<span>Resolution: <strong>—</strong></span><span>Frame rate: <strong>—</strong></span>';
+      specsEl.innerHTML = '<span>Resolution: <strong>-</strong></span><span>Frame rate: <strong>-</strong></span>';
       return;
     }
     var settings = camHandle.getSettings();

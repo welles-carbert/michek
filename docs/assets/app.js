@@ -58,7 +58,7 @@
         '<ul>' +
         '<li>The USB cable, 3.5 mm plug, or Bluetooth connection is loose or switched off.</li>' +
         '<li>A laptop hardware switch or privacy shutter disables the device at the system level.</li>' +
-        '<li>A USB hub is not supplying enough power — try plugging directly into your computer.</li>' +
+        '<li>A USB hub is not supplying enough power. Try plugging directly into your computer.</li>' +
         '</ul>';
     } else if (info.kind === 'busy') {
       html =

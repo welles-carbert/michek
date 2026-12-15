@@ -165,7 +165,7 @@
       setBoxStatus(
         micStatus,
         'pass',
-        'Heard you — mic passed',
+        'Heard you. Mic passed.',
         micHandle.deviceLabel ? 'Input: ' + micHandle.deviceLabel : 'Tap Next to check your camera.'
       );
       updateStepBar();
@@ -310,7 +310,7 @@
           camStatus,
           'pass',
           'Camera is working',
-          handle.deviceLabel ? 'Active camera: ' + handle.deviceLabel : 'Tap Next when ready — the camera turns off automatically.'
+          handle.deviceLabel ? 'Active camera: ' + handle.deviceLabel : 'Tap Next when ready. The camera turns off automatically.'
         );
         updateCamSpecs();
         updateStepBar();
@@ -566,7 +566,7 @@
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       var item = state.results[r.key];
-      var mark = item.status === 'pass' ? '✓' : item.status === 'problem' ? '×' : '—';
+      var mark = item.status === 'pass' ? '✓' : item.status === 'problem' ? '×' : '-';
       var word = item.status === 'pass' ? 'Pass' : item.status === 'problem' ? 'Problem' : 'Skipped';
 
       var actionHtml = '';

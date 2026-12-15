@@ -94,7 +94,7 @@
       meterFill.dataset.heard = 'true';
       setStatus(
         'pass',
-        'Heard you — your microphone is working',
+        'Heard you. Your microphone is working.',
         micHandle.deviceLabel ? 'Active input: ' + micHandle.deviceLabel : 'Input signal detected.'
       );
     }
