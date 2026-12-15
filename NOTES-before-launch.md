@@ -45,7 +45,7 @@ Every external help URL linked in `docs/assets/app.js`, `docs/mic-test.html`, `d
 
 ## 3. Unverified items & pre-launch checklist
 
-- **Canonical / Sitemap base URL**: Set to `https://welles-carbert.github.io/call-ready-check/`. Update across all 9 HTML pages, `docs/sitemap.xml`, and `docs/robots.txt` if the final GitHub repository name or custom domain differs.
+- **Canonical / Sitemap base URL**: Set to `https://welles-carbert.github.io/michek/`. Update across all 9 HTML pages, `docs/sitemap.xml`, and `docs/robots.txt` if the final GitHub repository name or custom domain differs.
 - **Privacy page update when ads are added**: Currently `docs/privacy.html` truthfully states that no analytics scripts or cookies are set by this site. Before pasting ad network tags into `AD SPOT 1–4`, update `docs/privacy.html` to cover advertising cookies, third-party ad networks, and user opt-out/consent choices.
 - **Affiliate link URLs**: All affiliate buttons currently use `href="#"` with `rel="sponsored noopener"` and `<!-- AFFILIATE LINK: ... -->` comments. Replace `#` with real affiliate URLs before launch:
   - `docs/mic-test.html`: USB headset with mic, Budget USB mic
